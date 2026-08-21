@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TOEIC 860 衝刺倒數</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="TOEIC 衝刺首頁"><span>TOEIC</span> SPRINT / 860</a>
+        <div class="exam-picker">
+          <label for="exam-date">正式考試日</label>
+          <input id="exam-date" type="date" />
+        </div>
+      </header>
+
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR 8-WEEK FINISH LINE</p>
+          <h1>把 860，<br /><em>拆成今天。</em></h1>
+          <p class="intro">不是每天燃燒殆盡，而是每天把最會加分的一小塊做好。這裡是你的考前控制台。</p>
+          <div class="hero-actions">
+            <button class="primary-btn" id="start-today">開始今天的任務 <span>→</span></button>
+            <button class="text-btn" id="reset-day">重置今日勾選</button>
+          </div>
+        </div>
+        <div class="countdown-card" aria-live="polite">
+          <p>距離考試</p>
+          <div class="count-number" id="days-left">--</div>
+          <p class="day-label">DAYS LEFT</p>
+          <div class="countdown-meta" id="countdown-message">2026/09/20（日）09:30 · 把今天的三題做完，穩穩累積。</div>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="card today-card" id="today">
+          <div class="card-heading">
+            <div><p class="eyebrow">DAILY HIGH-SCORE MISSION</p><h2 id="today-title">今日高分任務 × 3 題</h2></div>
+            <div class="mission-count"><strong class="completion" id="completion">0 / 3</strong><small id="day-counter">D--</small></div>
+          </div>
+          <p class="focus-note" id="focus-note"></p>
+          <div class="task-list" id="task-list"></div>
+          <div class="mission-momentum">
+            <div class="momentum-heading"><span>練習累積動能</span><strong id="momentum-score">0 / 860</strong></div>
+            <div class="momentum-track"><div class="momentum-fill" id="momentum-fill"></div></div>
+            <p id="momentum-note">每答一題 +4，答對再 +5；這是學習動能估算，不是正式模考分數。</p>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </article>
+
+        <article class="card score-card">
+          <p class="eyebrow">SCORE STRATEGY</p>
+          <h2>860 的得分槓桿</h2>
+          <div class="score-bars">
+            <div><div class="bar-label"><span>Listening</span><b>目標 455+</b></div><div class="bar-bg"><i style="width:91%"></i></div></div>
+            <div><div class="bar-label"><span>Reading</span><b>目標 405+</b></div><div class="bar-bg coral"><i style="width:81%"></i></div></div>
+          </div>
+          <p class="tip"><b>教練提示：</b>閱讀不是「做更多題」，而是 Part 5 的速度與 Part 7 的定位能力。每天都要碰一點。</p>
+        </article>
+      </section>
+
+      <section class="card practice-card">
+          <div class="practice-heading">
+            <div class="practice-heading-copy">
+              <p class="eyebrow">DO + REVIEW</p>
+              <h3>今天就做這 3 題</h3>
+              <p id="study-date-note" class="study-date-note" aria-live="polite"></p>
+            </div>
+            <div class="study-date-tools">
+              <label for="study-date">練習日期</label>
+              <input id="study-date" type="date" />
+              <button class="text-btn" id="today-study" type="button">回到今天</button>
+              <small id="study-day-label">D--</small>
+            </div>
+          </div>
+          <div class="practice-grid" id="practice-grid"></div>
+          <p class="voice-status" id="voice-status" aria-live="polite"></p>
+      </section>
+
+      <section class="sleep-plan card">
+        <div class="sleep-copy">
+          <p class="eyebrow">EXAM-MORNING RESET</p>
+          <h2>讓身體在 9:30 前醒來</h2>
+          <p>先把「9:30 前醒來」變成穩定習慣，再逐步靠近考試日的 06:50。身體不需要被突襲，只需要每天收到同一個訊號。</p>
+          <div class="sleep-inputs">
+            <label>目前約幾點睡？<input id="bedtime" type="time" value="01:30" /></label>
+            <label>目前約幾點起？<input id="waketime" type="time" value="09:30" /></label>
+          </div>
+          <p class="sleep-note" id="sleep-status">考試日目標：<b>23:00 前睡、06:50 起床</b>，07:30 前吃完早餐。</p>
+        </div>
+        <div class="sleep-steps" id="sleep-steps"></div>
+      </section>
+
+      <section class="section-head"><div><p class="eyebrow">THE ROADMAP</p><h2 id="roadmap-title">倒數衝刺地圖</h2></div><p id="roadmap-note">不硬湊八週，依剩餘天數把最後四段節奏排好。</p></section>
+      <section class="roadmap" id="roadmap"></section>
+
+      <section class="lower-grid">
+        <article class="card mini-test">
+          <div class="card-heading"><div><p class="eyebrow">WEEKLY CHECK-IN</p><h2>模考儀表板</h2></div><button class="text-btn" id="add-score">新增紀錄</button></div>
+          <div class="score-empty" id="score-empty">還沒有紀錄。每週一次完整或半回模考，就能看見進步。</div>
+          <div class="score-history" id="score-history"></div>
+        </article>
+        <article class="card quick-review">
+          <p class="eyebrow">5-MINUTE REVIEW</p>
+          <h2>今天的考點</h2>
+          <p class="word"><span id="word">allocate</span> <small id="pos">v.</small></p>
+          <p class="pronunciation" id="pronunciation">/ˈæləkeɪt/</p>
+          <p class="meaning" id="meaning">分配；撥出</p>
+          <p class="etymology" id="etymology">al-（往）+ locate（放置）→ 把資源「放到該去的地方」。</p>
+          <blockquote id="example">The manager allocated additional staff to the customer service team.</blockquote>
+          <p class="read-along">小字也請跟著唸：看懂是輸入，唸出來才會變成反應。</p>
+          <button class="pronounce" data-speak-target="word">🔊 聽單字</button>
+          <button class="pronounce" data-speak-target="example">🔊 跟著唸例句</button>
+          <p class="toeic-tag" id="toeic-tag">⭐ Part 5 / Part 7 必考商務字</p>
+          <button class="outline-btn" id="new-word">換一個考點 ↻</button>
+        </article>
+      </section>
+    </main>
+
+    <dialog id="score-dialog">
+      <form method="dialog" id="score-form">
+        <button type="button" class="dialog-close" id="close-score-dialog" aria-label="關閉並取消">×</button>
+        <p class="eyebrow">WEEKLY CHECK-IN</p><h2>記錄一次練習</h2>
+        <p class="dialog-note">紀錄只會儲存在這個瀏覽器，不會上傳到網路。</p>
+        <label>日期 <input required name="date" type="date" /></label>
+        <label>測驗名稱 <input required name="name" placeholder="例如：Official Test 1" /></label>
+        <div class="form-row"><label>聽力 <input required name="listening" min="0" max="495" type="number" /></label><label>閱讀 <input required name="reading" min="0" max="495" type="number" /></label></div>
+        <button class="primary-btn" value="save">儲存紀錄 <span>→</span></button>
+      </form>
+    </dialog>
+
+    <script src="app-core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
